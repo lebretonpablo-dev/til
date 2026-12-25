@@ -1,0 +1,126 @@
+/* The movements of the quokka. Each mood moves the same few parts: q-all, q-head, q-arm-l/r, q-ear-l/r, q-tail. */
+.quokka { position: fixed; z-index: 8; width: 132px; cursor: grab; touch-action: none; user-select: none; --look-x: 0px; --look-y: 0px; }
+.quokka:active { cursor: grabbing; }
+.quokka:focus:not(:focus-visible) { outline: none; }
+.quokka svg { display: block; width: 100%; overflow: visible; pointer-events: none; }
+.quokka text { font-family: var(--sans); }
+.quokka g, .quokka path, .quokka text, .quokka ellipse, .quokka circle { transform-box: view-box; }
+.q-bubble { position: absolute; bottom: calc(100% - 4px); right: 34px; width: max-content; max-width: 220px; padding: 9px 14px; border-radius: 14px 14px 3px 14px; background: var(--paper); color: var(--night); font-size: 14px; font-weight: 600; line-height: 1.35; opacity: 0; transform: translateY(8px) scale(.9); transform-origin: 100% 100%; transition: .18s; pointer-events: none; }
+.q-bubble.shown { opacity: 1; transform: none; }
+.q-left .q-bubble { right: auto; left: 34px; border-radius: 14px 14px 14px 3px; transform-origin: 0 100%; }
+
+.q-all { transform-origin: 100px 206px; }
+.q-body { transform-origin: 100px 206px; }
+.q-head { transform-origin: 100px 126px; }
+.q-tail { transform-origin: 138px 190px; }
+.q-ear-l { transform-origin: 66px 50px; } .q-ear-r { transform-origin: 134px 50px; }
+.q-arm-l { transform-origin: 64px 134px; } .q-arm-r { transform-origin: 136px 134px; }
+.q-foot-l { transform-origin: 90px 206px; } .q-foot-r { transform-origin: 110px 206px; }
+.q-arm-l, .q-arm-r, .q-head { transition: transform .25s; }
+.q-look { transform: translate(var(--look-x), var(--look-y)); }
+
+/* always alive: breathes, blinks, moves an ear and the tail */
+.q-body { animation: q-breathe 3.4s ease-in-out infinite; }
+.q-tail { animation: q-swing 3s ease-in-out infinite; }
+.q-ear-r { animation: q-twitch 5s infinite; }
+.q-eyes-open, .q-eyes-wide, .q-eyes-sad { transform-origin: 100px 79px; animation: q-blink 4.2s infinite; }
+@keyframes q-breathe { 50% { transform: scale(1.02, 1.025); } }
+@keyframes q-swing { 50% { transform: rotate(-10deg); } }
+@keyframes q-twitch { 0%, 90%, 100% { transform: none; } 93%, 97% { transform: rotate(14deg); } 95% { transform: rotate(-4deg); } }
+@keyframes q-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+
+/* small things around */
+.q-n2 { animation-delay: .5s !important; } .q-n3 { animation-delay: 1s !important; }
+.q-rise { animation: q-rise 2s ease-out infinite backwards; }
+@keyframes q-rise { 0% { opacity: 0; transform: translateY(16px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -26px); } }
+.q-twinkle { animation: q-twinkle .9s ease-in-out infinite; }
+@keyframes q-twinkle { 50% { opacity: .15; } }
+.q-pop { animation: q-twinkle 1.5s ease-in-out infinite; }
+.q-tear { animation: q-tear 1.5s ease-in infinite backwards; }
+@keyframes q-tear { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(62px); } }
+.q-drop { animation: q-twinkle .5s ease-in-out infinite; }
+.q-orbit { transform-origin: 100px 26px; animation: q-orbit 1s ease-in-out infinite alternate; }
+@keyframes q-orbit { from { transform: translateX(-20px); } to { transform: translateX(20px); } }
+
+/* moods */
+[data-mood="wave"] .q-arm-r { animation: q-wave .5s ease-in-out infinite alternate; }
+@keyframes q-wave { from { transform: rotate(-125deg); } to { transform: rotate(-160deg); } }
+[data-mood="wave"] .q-head { transform: rotate(-5deg); }
+[data-mood="happy"] .q-all { animation: q-sway 1s ease-in-out infinite; }
+@keyframes q-sway { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+
+[data-mood="cheer"] .q-all { animation: q-hop .5s cubic-bezier(.3, 0, .5, 1) infinite alternate; }
+[data-mood="cheer"] .q-arm-l { transform: rotate(145deg); } [data-mood="cheer"] .q-arm-r { transform: rotate(-145deg); }
+@keyframes q-hop { from { transform: scale(1.04, .95); } to { transform: translateY(-26px) scale(.98, 1.03); } }
+[data-mood="jump"] .q-all { animation: q-jump 1s infinite; }
+@keyframes q-jump { 0%, 100% { transform: scale(1.09, .88); } 20% { transform: translateY(-20px) scale(.95, 1.07); } 45% { transform: translateY(-52px); } 75% { transform: translateY(-14px) scale(.96, 1.05); } }
+[data-mood="jump"] .q-arm-l { transform: rotate(60deg); } [data-mood="jump"] .q-arm-r { transform: rotate(-60deg); }
+[data-mood="jump"] .q-shadow, [data-mood="cheer"] .q-shadow { transform-origin: 100px 210px; animation: q-shadow .5s infinite alternate; }
+@keyframes q-shadow { to { transform: scale(.7); } }
+
+[data-mood="laugh"] .q-all { animation: q-shake .16s linear infinite alternate; }
+[data-mood="laugh"] .q-head { animation: q-nod .32s ease-in-out infinite alternate; }
+[data-mood="laugh"] .q-arm-l { transform: rotate(-42deg); } [data-mood="laugh"] .q-arm-r { transform: rotate(42deg); }
+@keyframes q-shake { from { transform: translateY(0); } to { transform: translateY(-4px) rotate(1.500deg); } }
+@keyframes q-nod { from { transform: rotate(-6deg); } to { transform: rotate(5deg) translateY(-3px); } }
+
+[data-mood="dance"] .q-all { animation: q-dance .9s ease-in-out infinite; }
+[data-mood="dance"] .q-head { animation: q-nod .45s ease-in-out infinite alternate; }
+[data-mood="dance"] .q-arm-l { animation: q-arm-up-l .9s ease-in-out infinite; } [data-mood="dance"] .q-arm-r { animation: q-arm-up-r .9s ease-in-out infinite; }
+@keyframes q-dance { 0%, 100% { transform: translateX(-9px) rotate(-7deg); } 25%, 75% { transform: translateY(-8px); } 50% { transform: translateX(9px) rotate(7deg); } }
+@keyframes q-arm-up-l { 0%, 100% { transform: rotate(140deg); } 50% { transform: rotate(20deg); } }
+@keyframes q-arm-up-r { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(-140deg); } }
+
+[data-mood="love"] .q-head { animation: q-sway 1.6s ease-in-out infinite; }
+[data-mood="love"] .q-arm-l, [data-mood="read"] .q-arm-l { transform: rotate(-34deg); } [data-mood="love"] .q-arm-r, [data-mood="read"] .q-arm-r { transform: rotate(34deg); }
+
+[data-mood="eat"] .q-arm-l { transform: rotate(-66deg); } [data-mood="eat"] .q-arm-r { transform: rotate(66deg); }
+.q-chew { transform-origin: 100px 106px; animation: q-chew .3s ease-in-out infinite alternate; }
+@keyframes q-chew { to { transform: scale(.86, 1.35); } }
+.q-leaf { transform-origin: 100px 160px; animation: q-leaf 5s linear forwards; }
+@keyframes q-leaf { from { transform: none; } 70% { transform: scaleY(.35); } 85%, to { transform: scale(0); } }
+
+.q-ball { transform-origin: 100px 148px; }
+[data-mood="play"] .q-ball { animation: q-juggle 1s cubic-bezier(.3, 0, .7, 1) infinite; }
+[data-mood="play"] .q-head { animation: q-follow 1s ease-in-out infinite; }
+[data-mood="play"] .q-arm-l { animation: q-throw-l 1s ease-in-out infinite; } [data-mood="play"] .q-arm-r { animation: q-throw-r 1s ease-in-out infinite; }
+@keyframes q-juggle { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(-128px) rotate(200deg); } }
+@keyframes q-follow { 50% { transform: translateY(3px) scaleY(.98); } }
+@keyframes q-throw-l { 0%, 100% { transform: rotate(-38deg); } 25% { transform: rotate(50deg); } }
+@keyframes q-throw-r { 0%, 100% { transform: rotate(38deg); } 25% { transform: rotate(-50deg); } }
+
+[data-mood="read"] .q-head { animation: q-read 3.5s ease-in-out infinite; }
+@keyframes q-read { 0%, 100% { transform: translateY(7px) rotate(-4deg); } 50% { transform: translateY(7px) rotate(4deg); } }
+[data-mood="look"] .q-head { animation: q-look 2s ease-in-out infinite; }
+@keyframes q-look { 0%, 100% { transform: translateX(-9px) rotate(-7deg); } 50% { transform: translateX(9px) rotate(7deg); } }
+[data-mood="think"] .q-head { transform: rotate(9deg); }
+[data-mood="think"] .q-arm-r { animation: q-tap .6s ease-in-out infinite alternate; }
+@keyframes q-tap { from { transform: rotate(92deg) translateX(-10px); } to { transform: rotate(98deg) translateX(-13px); } }
+[data-mood="surprised"] .q-all { animation: q-start .35s ease-out; }
+[data-mood="surprised"] .q-arm-l { transform: rotate(70deg); } [data-mood="surprised"] .q-arm-r { transform: rotate(-70deg); }
+@keyframes q-start { 40% { transform: translateY(-18px) scale(.95, 1.08); } }
+
+[data-mood="sad"] .q-head, [data-mood="cry"] .q-head { transform: translateY(7px) rotate(-5deg); }
+[data-mood="sad"] .q-ear-l, [data-mood="cry"] .q-ear-l, [data-mood="tired"] .q-ear-l { transform: rotate(-26deg); }
+[data-mood="sad"] .q-ear-r, [data-mood="cry"] .q-ear-r, [data-mood="tired"] .q-ear-r { animation: none; transform: rotate(26deg); }
+[data-mood="cry"] .q-all { animation: q-sob .55s ease-in-out infinite; }
+@keyframes q-sob { 30% { transform: scale(1.025, .965); } }
+[data-mood="dizzy"] .q-all { animation: q-dizzy 1.1s ease-in-out infinite; }
+@keyframes q-dizzy { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+
+[data-mood="tired"] .q-head { animation: q-droop 2.500s ease-in-out infinite; }
+[data-mood="tired"] .q-arm-r { animation: q-yawn-arm 2.500s ease-in-out infinite; }
+[data-mood="tired"] .q-yawn { transform-origin: 100px 113px; animation: q-yawn 2.500s ease-in-out infinite; }
+@keyframes q-droop { 0%, 100% { transform: translateY(8px) rotate(6deg); } 50% { transform: rotate(-4deg); } }
+@keyframes q-yawn-arm { 0%, 20%, 100% { transform: none; } 50% { transform: rotate(98deg) translateX(-14px); } }
+@keyframes q-yawn { 0%, 15%, 100% { transform: scale(.45, .2); } 50% { transform: scale(1.1, 1.15); } }
+
+[data-mood="sleep"] .q-all { transform: translateY(9px) scale(1.05, .93); }
+[data-mood="sleep"] .q-head { animation: q-snore 3.6s ease-in-out infinite; }
+[data-mood="sleep"] .q-ear-r, [data-mood="sleep"] .q-tail { animation: none; }
+[data-mood="sleep"] .q-arm-l { transform: rotate(-30deg); } [data-mood="sleep"] .q-arm-r { transform: rotate(30deg); }
+[data-mood="sleep"] .q-rise { animation-duration: 3.6s; }
+@keyframes q-snore { 0%, 100% { transform: translateY(14px) rotate(8deg); } 50% { transform: translateY(9px) rotate(8deg) scale(1.02); } }
+
+@media (max-width: 860px) { .quokka { width: 92px; } }
+@media (prefers-reduced-motion: reduce) { .quokka * { animation: none !important; } .q-rise, .q-twinkle, .q-tear { opacity: 1; } }

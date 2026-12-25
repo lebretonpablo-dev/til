@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Til: learn languages with YouTube",
+  "version": "6.3",
+  "description": "Clickable subtitles, instant dictionary and spaced repetition, in 30 languages.",
+  "homepage_url": "https://github.com/lebretonpablo-dev/til",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*",
+    "https://openrouter.ai/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.mistral.ai/*",
+    "https://api.deepseek.com/*",
+    "https://api.x.ai/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Til"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/youtube-page.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/languages.js",
+        "src/core.js",
+        "src/youtube.js"
+      ],
+      "css": [
+        "src/youtube.css"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "locales/*.json"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv8IDU/cbr+WjWe/I+PBOfLgr9Vb5kRFTo3iGiTTUtEk8c0qN3WwCyCCRRpb8Fu5olN8b+/hYZ92D9i9BUE7VK8lSymHPhNBZK8GKu1W7J8sW4wv3CU27n6Oln8aB3g9GBehnQYFNKj0RhQYmhtIGXVzWXwpXjS1UdX5ZvA8ZtL4nDFQZ7yfSeCB0VR1LefhHIPnEQ5CQvIGLqbyFG945U+PiWu4/jNGLD1m59i4Zml4/AWtoT7H0HM7QZFFXud6U3WmmX8PFzKLLHbZfOc6QGCGiiEq72e5wS6hKr/rp2JI9ZKsnVNW1OtmDywyYzaNttnF2RrYg0mTBKTy3FFracQIDAQAB"
+}

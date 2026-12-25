@@ -1,0 +1,6 @@
+{
+  "name": "til",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

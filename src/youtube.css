@@ -1,0 +1,67 @@
+/* Everything Til shows on YouTube. All names start with "til-". */
+#til-widget, #til-subtitles, #til-tip {
+  --night: #0f2530; --page: #17323f; --line: #2b5163; --paper: #f4efe1; --quiet: #9db4bc;
+  --yellow: #f6c445; --blue: #7cc7ee; --green: #4cc38a; --coral: #ff7a66;
+  box-sizing: border-box; font: 13px/1.4 "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; color: var(--paper);
+}
+#til-widget *, #til-tip * { box-sizing: border-box; }
+#til-widget p, #til-tip p { margin: 0; }
+#movie_player.til-on .ytp-caption-window-container { display: none !important; }
+
+/* button, top left */
+#til-widget { position: absolute; top: 12px; left: 12px; z-index: 61; display: flex; flex-wrap: wrap; gap: 6px; max-width: min(600px, calc(100% - 24px)); transition: opacity .25s; }
+#movie_player.ytp-fullscreen #til-widget { top: 72px; left: 24px; }
+#movie_player.ytp-autohide #til-widget:not(:has(.til-panel, .til-wait, .til-error)) { opacity: 0; pointer-events: none; }
+.til-btn, .til-pill { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: rgba(15, 37, 48, .92); color: var(--paper); font: inherit; font-weight: 600; }
+.til-btn { cursor: pointer; }
+.til-btn:hover { border-color: var(--quiet); }
+.til-btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.til-main { background: var(--yellow); border-color: var(--yellow); color: var(--night); }
+.til-main:hover { background: #ffd35e; }
+.til-square { width: 34px; padding: 0; justify-content: center; }
+.til-small { height: 27px; padding: 0 10px; font-size: 12px; }
+.til-plain { width: 27px; height: 27px; background: none; border: 0; }
+.til-off { color: var(--quiet); text-decoration: line-through; }
+.til-logo { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--night); color: var(--yellow); font: 700 15px/1 Georgia, serif; padding-bottom: 2px; }
+.til-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.til-wait::before { background: var(--yellow); animation: til-pulse 1s infinite; }
+@keyframes til-pulse { 50% { opacity: .25; } }
+.til-panel, .til-error { background: rgba(15, 37, 48, .96); border: 1px solid var(--line); border-inline-start: 3px solid var(--coral); border-radius: 10px; padding: 12px 14px; }
+.til-panel { max-width: 360px; display: flex; flex-wrap: wrap; gap: 8px; }
+.til-panel p, .til-error { flex-basis: 100%; }
+.til-error { padding: 6px 10px; }
+
+/* Subtitles. They never move, even when YouTube's bar hides: a word must not slip from under the mouse. */
+#til-subtitles { position: absolute; inset: auto 0 72px; z-index: 40; display: flex; justify-content: center; padding: 0 4%; visibility: hidden; pointer-events: none; container-type: inline-size; }
+#til-subtitles.til-visible { visibility: visible; }
+#movie_player.ytp-fullscreen #til-subtitles { bottom: 96px; }
+.til-box { padding: .45em .9em .5em; border-radius: 10px; background: rgba(8, 20, 26, .84); text-align: center; font-size: clamp(15px, 2.4cqw, 34px); font-weight: 700; }
+.til-line { color: #fff; }
+.til-word { padding: 0 .06em; border-radius: 4px; border-bottom: 2px solid transparent; cursor: pointer; pointer-events: auto; }
+.til-word:hover { background: rgba(124, 199, 238, .28); }
+.til-known { color: var(--green); border-bottom-color: rgba(76, 195, 138, .55); }
+.til-hovered { background: var(--yellow) !important; color: var(--night); }
+.til-translation { margin-top: .2em; min-height: 1.4em; color: #c4d2d6; font-size: .74em; font-weight: 500; pointer-events: auto; }
+.til-veil { display: inline-block; min-height: 0; margin-top: .45em; padding: .1em .9em; border: 1px dashed rgba(196, 210, 214, .55); border-radius: 99px; color: var(--quiet); font-size: .5em; font-weight: 700; cursor: help; }
+.til-line.til-nonsense { color: var(--quiet); text-decoration: underline dotted; }
+.til-translation.til-nonsense { color: var(--yellow); font-size: .62em; font-style: italic; }
+
+/* dictionary */
+#til-tip { position: absolute; z-index: 75; width: max-content; min-width: 260px; max-width: min(350px, calc(100% - 16px)); overflow-y: auto; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); box-shadow: 0 14px 40px rgba(0, 0, 0, .55); text-align: start; cursor: auto; user-select: text; }
+#til-tip > * + * { margin-top: 8px !important; }
+#til-tip header { display: flex; align-items: center; gap: 8px; }
+#til-tip header .til-small { margin-inline-start: auto; }
+#til-tip small { color: var(--quiet); font-size: 12px; }
+#til-tip ul { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--line); }
+#til-tip li > * { display: block; }
+#til-tip li + li { margin-top: 6px; }
+.til-lemma { font: 700 21px/1.15 Georgia, "Noto Serif", serif; }
+.til-serif { font: 14px/1.4 Georgia, "Noto Serif", serif; }
+.til-meaning { font-size: 15px; }
+.til-meaning b { color: var(--yellow); }
+.til-quiet { color: var(--quiet); font-size: 12px; }
+.til-quiet b, .til-quiet .til-serif { color: var(--paper); }
+.til-note { color: var(--yellow); font-size: 12px; }
+.til-trap { padding: 6px 9px; border-inline-start: 3px solid var(--coral); border-radius: 6px; background: rgba(255, 122, 102, .12); font-size: 12px; }
+.til-bar { display: block; height: 4px; margin-top: 4px; border-radius: 3px; background: var(--night); }
+.til-bar i { display: block; height: 100%; border-radius: 3px; background: var(--yellow); }
