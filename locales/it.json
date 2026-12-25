@@ -89,6 +89,7 @@
  "err_captions_blocked": "YouTube non ha inviato i sottotitoli. Aspetta la fine della pubblicità, attiva i sottotitoli di YouTube e riprova. Puoi anche caricare un file di sottotitoli.",
  "err_no_key": "Serve un'IA (nelle impostazioni del quaderno).",
  "err_no_translator": "Chrome non può tradurre gratis tra queste due lingue. Aggiorna Chrome o aggiungi un'IA nel quaderno.",
+ "need_ai": "Chrome non ha una traduzione gratuita integrata. Aggiungi un'IA nel quaderno: alcune sono gratuite.",
  "err_bad_key": "{ai} rifiuta la chiave. Controlla che sia copiata per intero.",
  "err_quota": "{ai}: il credito è finito o la quota gratuita è esaurita.",
  "err_busy": "{ai} è sovraccarico o limita il numero di richieste. Riprova tra un momento.",

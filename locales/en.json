@@ -89,6 +89,7 @@
  "err_captions_blocked": "YouTube did not send the subtitles. Wait for the ad to end, turn on YouTube's own subtitles, then try again. You can also load a subtitle file.",
  "err_no_key": "This needs an AI (in the settings of the notebook).",
  "err_no_translator": "Chrome cannot translate this pair of languages for free. Update Chrome or add an AI in the notebook.",
+ "need_ai": "Chrome has no free translation built in. Add an AI in the notebook: some are free.",
  "err_bad_key": "{ai} refuses the key. Check that it is copied in full.",
  "err_quota": "{ai}: no credit left, or the free allowance is used up.",
  "err_busy": "{ai} is overloaded or limits the number of requests. Try again in a moment.",

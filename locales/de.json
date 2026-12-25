@@ -89,6 +89,7 @@
  "err_captions_blocked": "YouTube hat die Untertitel nicht gesendet. Warte das Ende der Werbung ab, schalte die YouTube-Untertitel ein und versuche es noch einmal. Du kannst auch eine Untertiteldatei laden.",
  "err_no_key": "Dafür braucht es eine KI (in den Einstellungen des Hefts).",
  "err_no_translator": "Chrome kann dieses Sprachpaar nicht kostenlos übersetzen. Aktualisiere Chrome oder füge im Heft eine KI hinzu.",
+ "need_ai": "Chrome hat keine eingebaute kostenlose Übersetzung. Füge im Heft eine KI hinzu: Einige sind kostenlos.",
  "err_bad_key": "{ai} lehnt den Schlüssel ab. Prüfe, ob er vollständig kopiert ist.",
  "err_quota": "{ai}: kein Guthaben mehr, oder das kostenlose Kontingent ist aufgebraucht.",
  "err_busy": "{ai} ist überlastet oder begrenzt die Zahl der Anfragen. Versuche es gleich noch einmal.",

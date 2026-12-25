@@ -226,7 +226,7 @@
     });
   }
 
-  // Free translation built into Chrome, used when there is no OpenAI key.
+  // Free translation built into Chrome (and into some of its cousins), used when there is no AI key.
   let translator = null;
   let translatorPair = '';
   function localTranslator(from, to) {
@@ -266,6 +266,11 @@
     return { basic: true, why: entry, exists: true, lemma: word, meaning: simple.lines[0], meaningInSentence: simple.lines[0] };
   }
 
+  // Name of the browser, for the texts. Only Chrome is sure to have the free translator.
+  const BROWSER = /Firefox\//.test(navigator.userAgent) ? 'Firefox' : /Edg\//.test(navigator.userAgent) ? 'Edge'
+    : /OPR\//.test(navigator.userAgent) ? 'Opera' : navigator.brave ? 'Brave' : 'Chrome';
+  const needsAI = BROWSER !== 'Chrome' && !globalThis.Translator;
+
   // Interface texts: locales/<code>.json, in English when a language has no file.
   let strings = {};
   let stringsOf = '';
@@ -273,6 +278,8 @@
     if (code === stringsOf) return;
     const read = async (c) => (await fetch(chrome.runtime.getURL(`locales/${c}.json`))).json();
     const next = { ...await read('en'), ...(code !== 'en' && language(code).ui ? await read(code) : {}) };
+    if (needsAI) next.err_no_translator = next.free_mode = next.need_ai;
+    if (BROWSER !== 'Chrome') for (const key in next) next[key] = next[key].replaceAll('Chrome', BROWSER);
     strings = next; // all at once: never half translated
     stringsOf = code;
   }
@@ -311,7 +318,7 @@
     normalize, noAccents, sameWord, cleanLine, tokenize, findWord, sentenceAround, difference, checkAnswer,
     completeSettings, hasAI, uiLanguage, parseSubtitles, makeCard, lookup,
     isDue, isMastered, rareWords, formsOf, findCard, review, isoDay, streak, convertOldCards, newId,
-    readSettings, ask, localTranslator, translate, loadStrings, t, errorText, h, fill, speak,
+    readSettings, ask, needsAI, localTranslator, translate, loadStrings, t, errorText, h, fill, speak,
   };
   globalThis.Til = Til;
   if (typeof module !== 'undefined') module.exports = Til;

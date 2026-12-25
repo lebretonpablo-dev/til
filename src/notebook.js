@@ -85,7 +85,7 @@
         button(t('next'), go(2), 'main', { disabled: !ready }),
       ],
       2: () => [
-        h('h2', {}, t('ai_title')), h('p', { class: 'lead' }, t('ai_text')), aiGuide(),
+        h('h2', {}, t('ai_title')), h('p', { class: 'lead' }, t('ai_text')), Til.needsAI && !Til.hasAI(s) && h('p', { class: 'small' }, t('need_ai')), aiGuide(),
         h('p', { class: 'row' }, button(t(Til.hasAI(s) ? 'next' : 'without_ai'), () => {
           if (!Til.hasAI(s)) Til.localTranslator(s.target, s.native).catch(() => {});
           go(3)();

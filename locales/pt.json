@@ -89,6 +89,7 @@
  "err_captions_blocked": "O YouTube não enviou as legendas. Espere o anúncio terminar, ative as legendas do YouTube e tente de novo. Você também pode carregar um arquivo de legendas.",
  "err_no_key": "Isto precisa de uma IA (nas configurações do caderno).",
  "err_no_translator": "O Chrome não consegue traduzir de graça entre estes dois idiomas. Atualize o Chrome ou adicione uma IA no caderno.",
+ "need_ai": "O Chrome não tem tradução gratuita integrada. Adicione uma IA no caderno: algumas são gratuitas.",
  "err_bad_key": "{ai} recusou a chave. Confira se ela foi copiada inteira.",
  "err_quota": "{ai}: não há mais crédito ou a cota gratuita acabou.",
  "err_busy": "{ai} está com sobrecarga ou limita o número de consultas. Tente de novo em instantes.",

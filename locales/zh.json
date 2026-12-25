@@ -89,6 +89,7 @@
  "err_captions_blocked": "YouTube 没有返回字幕。请等广告结束，打开 YouTube 自带字幕，然后重试。也可以加载字幕文件。",
  "err_no_key": "此功能需要 AI（在单词本的设置中添加）。",
  "err_no_translator": "Chrome 无法免费翻译这两种语言。请更新 Chrome，或在单词本中添加 AI。",
+ "need_ai": "Chrome 没有内置的免费翻译。请在单词本中添加 AI，其中有些是免费的。",
  "err_bad_key": "{ai} 拒绝了密钥。请检查是否复制完整。",
  "err_quota": "{ai}：余额不足，或免费额度已用完。",
  "err_busy": "{ai} 繁忙或限制了请求次数，请稍后再试。",
