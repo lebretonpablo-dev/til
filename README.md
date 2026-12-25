@@ -17,12 +17,31 @@ Most extensions that show two subtitles at once are paid, and they stop at trans
 
 ## Install
 
-1. Click **Code**, then **Download ZIP** on this page, and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the unzipped folder.
-4. Choose your two languages in the page that opens.
+Til is a browser extension for computers. It is made for **Chrome**, and it is not in the Chrome Web Store yet, so you add it by hand. It takes about two minutes.
+
+1. Click the green **Code** button at the top of this page, then **Download ZIP**.
+2. Unzip the file and put the folder somewhere you will keep it. If you delete or move it, Til stops working.
+3. Open `chrome://extensions` in a new tab.
+4. Turn on **Developer mode** (top right).
+5. Click **Load unpacked** and choose the folder that contains the file `manifest.json`.
+6. Choose your two languages in the page that opens.
 
 Then open a YouTube video that has subtitles in the language you are learning and click **Learn**, at the top left of the player.
+
+To keep Til in sight, click the puzzle icon next to the address bar, then the pin next to Til.
+
+### Other browsers
+
+| Browser | Does it work? | Page to open at step 3 |
+|---|---|---|
+| Microsoft Edge | Should work, same steps (not tested) | `edge://extensions` |
+| Brave | Should work, same steps (not tested) | `brave://extensions` |
+| Opera | Should work, same steps (not tested) | `opera://extensions` |
+| Vivaldi | Should work, same steps (not tested) | `vivaldi://extensions` |
+| Firefox, Safari | No | |
+| Phones and tablets | No | |
+
+The free translation without AI is a feature of Chrome. If it is missing in your browser, add an AI key (some are free, see below).
 
 ## Choose your AI (optional)
 

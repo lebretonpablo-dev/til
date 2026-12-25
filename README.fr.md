@@ -15,14 +15,33 @@ Une extension Chrome pour apprendre une langue avec les vidéos YouTube que tu a
 
 La plupart des extensions qui affichent deux sous-titres à la fois sont payantes, et elles s'arrêtent à la traduction : rien n'aide à retenir les mots. Til est gratuit et ajoute un carnet qui fait revenir chaque mot au bon moment, en s'appuyant sur la recherche sur la mémoire.
 
-## Installation
+## Installer
 
-1. Sur cette page, clique sur **Code**, puis **Download ZIP**, et décompresse le fichier.
-2. Ouvre `chrome://extensions` et active le **Mode développeur** (en haut à droite).
-3. Clique sur **Charger l'extension non empaquetée** et choisis le dossier décompressé.
-4. Choisis tes deux langues dans la page qui s'ouvre.
+Til est une extension de navigateur pour ordinateur. Elle est faite pour **Chrome** et n'est pas encore sur le Chrome Web Store, donc on l'ajoute à la main. Il faut environ deux minutes.
 
-Ouvre ensuite une vidéo YouTube sous-titrée dans la langue que tu apprends et clique sur **Apprendre**, en haut à gauche du lecteur.
+1. Clique sur le bouton vert **Code** en haut de cette page, puis sur **Download ZIP**.
+2. Décompresse le fichier et range le dossier à un endroit où tu le garderas. Si tu le supprimes ou le déplaces, Til ne marche plus.
+3. Ouvre `chrome://extensions` dans un nouvel onglet.
+4. Active le **Mode développeur** (en haut à droite).
+5. Clique sur **Charger l'extension non empaquetée** et choisis le dossier qui contient le fichier `manifest.json`.
+6. Choisis tes deux langues dans la page qui s'ouvre.
+
+Ouvre ensuite une vidéo YouTube qui a des sous-titres dans la langue que tu apprends, et clique sur **Apprendre**, en haut à gauche du lecteur.
+
+Pour garder Til sous les yeux, clique sur l'icône de puzzle à côté de la barre d'adresse, puis sur l'épingle à côté de Til.
+
+### Autres navigateurs
+
+| Navigateur | Ça marche ? | Page à ouvrir à l'étape 3 |
+|---|---|---|
+| Microsoft Edge | Devrait marcher, mêmes étapes (pas testé) | `edge://extensions` |
+| Brave | Devrait marcher, mêmes étapes (pas testé) | `brave://extensions` |
+| Opera | Devrait marcher, mêmes étapes (pas testé) | `opera://extensions` |
+| Vivaldi | Devrait marcher, mêmes étapes (pas testé) | `vivaldi://extensions` |
+| Firefox, Safari | Non | |
+| Téléphones et tablettes | Non | |
+
+La traduction gratuite sans IA est une fonction de Chrome. Si elle manque dans ton navigateur, ajoute une clé d'IA (certaines sont gratuites, voir plus bas).
 
 ## Choisir son IA (facultatif)
 
