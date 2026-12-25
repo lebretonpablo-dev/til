@@ -127,4 +127,4 @@ Plain JavaScript, with no dependency and nothing to build.
 - The conjugation course only exists for Brazilian Portuguese explained in Spanish. In other languages, verbs are learned like other words.
 - The AI can be wrong, especially for rare words and less common languages.
 
-Personal and educational project, not affiliated with YouTube or any AI company. The idea, the choices and the testing on real videos are mine; almost all of the code was written by AI (Claude, by Anthropic). [MIT licence](LICENSE); the fonts are under the SIL Open Font License (see `fonts/`).
+Personal and educational project, not affiliated with YouTube or any AI company. The idea, the choices and the testing on real videos are mine; I worked on part of the code, and AI (Claude, by Anthropic) wrote most of it. [MIT licence](LICENSE); the fonts are under the SIL Open Font License (see `fonts/`).

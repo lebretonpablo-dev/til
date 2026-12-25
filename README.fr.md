@@ -79,4 +79,4 @@ Si un modèle est retiré, Til en choisit un autre, bon marché, et te prévient
 
 L'organisation du code et les tests sont décrits dans le [README en anglais](README.md).
 
-Projet personnel et éducatif, sans lien avec YouTube ni avec une entreprise d'IA. L'idée, les choix et les tests sur de vraies vidéos sont de moi ; presque tout le code a été écrit par l'IA (Claude, d'Anthropic). [Licence MIT](LICENSE).
+Projet personnel et éducatif, sans lien avec YouTube ni avec une entreprise d'IA. L'idée, les choix et les tests sur de vraies vidéos sont de moi ; j'ai travaillé sur une partie du code et l'IA (Claude, d'Anthropic) en a écrit la plus grande partie. [Licence MIT](LICENSE).
