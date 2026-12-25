@@ -2,7 +2,7 @@
 
 Une extension Chrome pour apprendre une langue avec les vidéos YouTube que tu aimes déjà. [Read in English](README.md)
 
-![Le dictionnaire sur un sous-titre YouTube](docs/youtube.png)
+![Le dictionnaire sur un sous-titre YouTube](docs/youtube.fr.png)
 
 - **Sous-titres cliquables.** Passe la souris sur un mot pour voir ce qu'il veut dire dans cette phrase, puis enregistre-le.
 - **La traduction quand il faut.** Elle reste cachée jusqu'au survol ou à la pause : tu essaies d'abord de comprendre.
@@ -31,6 +31,10 @@ Sans IA, Chrome traduit gratuitement les sous-titres et les mots (sur ordinateur
 Google Gemini et Groq ont une offre gratuite, OpenRouter donne quelques requêtes gratuites par jour, et OpenAI, Claude, Mistral, DeepSeek et Grok se paient à l'usage (décembre 2026). Un guide t'amène sur la bonne page et vérifie la clé pour de vrai dès que tu la colles.
 
 Les clés restent dans ton navigateur et ne sont envoyées qu'à l'IA concernée, avec les mots et les sous-titres à traduire. Il n'y a ni serveur ni pistage. Avec les offres gratuites, tes textes peuvent servir à améliorer l'IA.
+
+![Le carnet](docs/notebook.fr.png)
+
+![Le tutoriel des boutons](docs/tour.fr.png)
 
 ## Quand quelque chose change
 

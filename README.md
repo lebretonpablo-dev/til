@@ -2,7 +2,7 @@
 
 A Chrome extension to learn a language with the YouTube videos you already like. [Lire en français](README.fr.md)
 
-![Dictionary on a YouTube subtitle](docs/youtube.png)
+![Dictionary on a YouTube subtitle](docs/youtube.en.png)
 
 - **Clickable subtitles.** Hover over a word to see what it means in that sentence, then save it.
 - **Translation when you need it.** It stays hidden until you hover or pause, so you try to understand first.
@@ -43,9 +43,9 @@ Til has a guide that takes you to the right page and checks the key for real as 
 
 Keys are stored in your browser and sent only to the AI they belong to, with the words and subtitles to translate. There is no server and no tracking. On free offers, your texts may be used to improve the AI.
 
-![The guide to get a key](docs/guide.png)
+![The guide to get a key](docs/guide.en.png)
 
-![The tour of the buttons](docs/tour.png)
+![The tour of the buttons](docs/tour.en.png)
 
 ## When something changes
 
@@ -64,7 +64,7 @@ In the settings, **Check that everything works** tests each part for real.
 
 **If you publish your own copy:** add `"homepage_url": "https://github.com/you/your-repo"` to `manifest.json`, and increase `version` at each release. Til will then tell its users when a new version is out.
 
-![The notebook](docs/notebook.png)
+![The notebook](docs/notebook.en.png)
 
 ![Some moods of the quokka](docs/quokka.png)
 
