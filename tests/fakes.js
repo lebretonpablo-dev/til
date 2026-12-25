@@ -1,4 +1,4 @@
-// A fake YouTube page, shared by the tests in Chromium and in Firefox.
+// A fake YouTube page for the tests.
 const fs = require('node:fs');
 const path = require('node:path');
 

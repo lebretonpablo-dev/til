@@ -1,16 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Til: learn languages with YouTube",
-  "version": "6.5",
+  "version": "6.6",
   "description": "Clickable subtitles, instant dictionary and spaced repetition, in 30 languages.",
   "homepage_url": "https://github.com/lebretonpablo-dev/til",
   "minimum_chrome_version": "121",
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "til@lebretonpablo-dev.github.io",
-      "strict_min_version": "128.0"
-    }
-  },
   "permissions": [
     "storage",
     "unlimitedStorage"
@@ -26,14 +20,7 @@
     "https://api.x.ai/*"
   ],
   "background": {
-    "service_worker": "src/background.js",
-    "scripts": [
-      "src/languages.js",
-      "src/core.js",
-      "src/providers.js",
-      "src/ai.js",
-      "src/background.js"
-    ]
+    "service_worker": "src/background.js"
   },
   "action": {
     "default_title": "Til"

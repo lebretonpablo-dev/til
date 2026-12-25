@@ -1,6 +1,5 @@
-// Background: talks to the AI, and is the only one to write the cards (so nothing gets overwritten).
-// Chrome and its cousins run it as a service worker; Firefox loads the same files from the list in the manifest.
-if (typeof importScripts === 'function') importScripts('languages.js', 'core.js', 'providers.js', 'ai.js');
+// Service worker: talks to the AI, and is the only one to write the cards (so nothing gets overwritten).
+importScripts('languages.js', 'core.js', 'providers.js', 'ai.js');
 const { readSettings, sameWord, isoDay, normalize } = Til;
 
 let queue = Promise.resolve();
@@ -72,18 +71,12 @@ chrome.runtime.onMessage.addListener((message, _sender, answer) => {
   return true; // the answer comes later
 });
 
-/** The tab where the notebook is already open, if there is one. */
-async function findNotebook(url) {
-  if (chrome.runtime.getContexts) return (await chrome.runtime.getContexts({ contextTypes: ['TAB'], documentUrls: [url] }))[0];
-  const [tab] = await chrome.tabs.query({ url: `${url}*` }); // Firefox
-  return tab && { tabId: tab.id, windowId: tab.windowId };
-}
 async function openNotebook() {
   const url = chrome.runtime.getURL('src/notebook.html');
-  const open = await findNotebook(url).catch(() => null);
+  const [open] = await chrome.runtime.getContexts({ contextTypes: ['TAB'], documentUrls: [url] });
   if (open) {
     await chrome.tabs.update(open.tabId, { active: true });
-    await chrome.windows.update(open.windowId, { focused: true }).catch(() => {}); // no windows on some systems
+    await chrome.windows.update(open.windowId, { focused: true });
   } else await chrome.tabs.create({ url });
 }
 chrome.action.onClicked.addListener(openNotebook);

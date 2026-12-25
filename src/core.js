@@ -267,8 +267,7 @@
   }
 
   // Name of the browser, for the texts. Only Chrome is sure to have the free translator.
-  const BROWSER = /Firefox\//.test(navigator.userAgent) ? 'Firefox' : /Edg\//.test(navigator.userAgent) ? 'Edge'
-    : /OPR\//.test(navigator.userAgent) ? 'Opera' : navigator.brave ? 'Brave' : 'Chrome';
+  const BROWSER = /Edg\//.test(navigator.userAgent) ? 'Edge' : /OPR\//.test(navigator.userAgent) ? 'Opera' : navigator.brave ? 'Brave' : 'Chrome';
   const needsAI = BROWSER !== 'Chrome' && !globalThis.Translator;
 
   // Interface texts: locales/<code>.json, in English when a language has no file.
