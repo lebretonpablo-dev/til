@@ -54,6 +54,13 @@ Ouvre une vidéo YouTube sous-titrée dans la langue que tu apprends et clique s
 
 ## Choisir son IA (facultatif)
 
+| | Sans IA | Avec une IA |
+|---|---|---|
+| Mots | Traduction simple | Sens dans la phrase précise, grammaire, prononciation, synonymes, exemples |
+| Sous-titres | Traduction simple | Traduits selon le contexte |
+| Révisions | La phrase de la vidéo | Une nouvelle phrase à chaque fois |
+| Prix | Gratuit | Gratuit avec Google Gemini ou Groq, dans leurs limites |
+
 Sans IA, Chrome traduit gratuitement les sous-titres et les mots (sur ordinateur, Chrome 138 ou plus récent, pour la plupart des langues). Firefox n'a pas de traduction gratuite intégrée, et d'autres navigateurs non plus peut-être : dans ce cas, ajoute une clé d'IA, certaines sont gratuites. Avec une IA, tu as en plus le dictionnaire complet et une phrase nouvelle à chaque révision.
 
 Google Gemini et Groq ont une offre gratuite, OpenRouter donne quelques requêtes gratuites par jour, et OpenAI, Claude, Mistral, DeepSeek et Grok se paient à l'usage (décembre 2026). Un guide t'amène sur la bonne page et vérifie la clé pour de vrai dès que tu la colles.

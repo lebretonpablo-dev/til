@@ -85,7 +85,7 @@
         button(t('next'), go(2), 'main', { disabled: !ready }),
       ],
       2: () => [
-        h('h2', {}, t('ai_title')), h('p', { class: 'lead' }, t('ai_text')), Til.needsAI && !Til.hasAI(s) && h('p', { class: 'small' }, t('need_ai')), aiGuide(),
+        h('h2', {}, t('ai_title')), h('p', { class: 'lead' }, t('ai_text')), compareAI(), aiGuide(),
         h('p', { class: 'row' }, button(t(Til.hasAI(s) ? 'next' : 'without_ai'), () => {
           if (!Til.hasAI(s)) Til.localTranslator(s.target, s.native).catch(() => {});
           go(3)();
@@ -107,6 +107,15 @@
       h('ol', { class: 'dots', 'aria-label': `${setup} / 4` }, [1, 2, 3, 4].map((n) => h('li', { class: n <= setup ? 'on' : null }))),
       screens[setup]()));
   }
+
+  /** What Til does without an AI and with one. */
+  const compareAI = () => {
+    const column = (title, kind, keys) => h('div', { class: kind }, h('b', {}, t(title)), h('ul', {}, keys.map((k) => h('li', {}, t(k)))));
+    return h('div', { class: 'compare' },
+      column('cmp_without', 'without', [Til.needsAI ? 'need_ai' : 'cmp_basic', 'cmp_same']),
+      column('cmp_with', 'with', ['cmp_meaning', 'cmp_details', 'cmp_subtitles', 'cmp_new']),
+      h('p', { class: 'small' }, t('cmp_cost')));
+  };
 
   /** A sentence whose words can be clicked to see their meaning, here with the user's own AI. */
   let lastSentence = {}; // kept when the page is redrawn, so an explanation does not vanish while it is being read
@@ -291,7 +300,7 @@
         h('label', {}, t('translation_mode'), h('select', { name: 'show', onchange: (e) => saveSettings({ show: e.target.value }) },
           ['hover', 'always'].map((mode) => h('option', { value: mode, selected: mode === s.show }, t(`mode_${mode}`))))),
         h('label', {}, t('goal'), h('input', { type: 'number', name: 'goal', min: 5, max: 200, value: s.goal, onchange: (e) => saveSettings({ goal: Math.min(200, Math.max(5, Math.round(e.target.value) || 20)) }) }))),
-      h('h2', {}, t('ai_title')), h('p', { class: 'quiet' }, t('ai_text')), aiGuide(),
+      h('h2', {}, t('ai_title')), h('p', { class: 'quiet' }, t('ai_text')), !Til.hasAI(s) && compareAI(), aiGuide(),
       Til.hasAI(s) && h('div', { class: 'grid' },
         h('label', {}, t('model'), h('select', { name: 'model', onchange: (e) => saveSettings({ models: { ...s.models, [s.provider]: e.target.value } }) },
           h('option', { value: '' }, `${t('automatic_model')} · ${state.engines[s.provider]?.model || '…'}`),

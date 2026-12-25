@@ -54,6 +54,13 @@ Open a YouTube video that has subtitles in the language you are learning and cli
 
 ## Choose your AI (optional)
 
+| | Without AI | With AI |
+|---|---|---|
+| Words | Simple translation | Meaning in that exact sentence, grammar, pronunciation, synonyms, examples |
+| Subtitles | Simple translation | Translated with their context |
+| Reviews | The sentence from the video | A new sentence each time |
+| Price | Free | Free with Google Gemini or Groq, within their limits |
+
 Without AI, Chrome translates subtitles and words for free (computer, Chrome 138 or later, most languages). Firefox has no free translation built in, and other browsers may not either: there, add an AI key, some are free. With an AI, you also get the full dictionary (meaning in context, grammar, pronunciation, synonyms) and a new sentence at each review.
 
 Til has a guide that takes you to the right page and checks the key for real as soon as you paste it.

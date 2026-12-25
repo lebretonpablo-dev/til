@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Til: learn languages with YouTube",
-  "version": "6.4",
+  "version": "6.5",
   "description": "Clickable subtitles, instant dictionary and spaced repetition, in 30 languages.",
   "homepage_url": "https://github.com/lebretonpablo-dev/til",
   "minimum_chrome_version": "121",

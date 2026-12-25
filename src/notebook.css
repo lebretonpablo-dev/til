@@ -128,6 +128,16 @@ mark.good { color: var(--green); } mark.bad { color: var(--coral); }
 .chip { padding: 7px 14px; border-color: var(--line); border-radius: 99px; font-size: 15px; transition: transform .1s; }
 .chip:hover, .ai:hover, .tile:hover:enabled { border-color: var(--quiet); transform: translateY(-1px); }
 .chip.on { background: var(--yellow); border-color: var(--yellow); color: var(--night); font-weight: 700; }
+.compare { width: 100%; display: grid; grid-template-columns: 2fr 3fr; gap: 12px; margin-block: 4px; }
+.compare > div { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); }
+.compare > .with { border-color: var(--yellow); }
+.compare > .with b { color: var(--yellow); }
+.compare ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; font-size: 15px; line-height: 1.4; }
+.compare li { padding-inline-start: 1.5em; position: relative; }
+.compare li::before { content: '·'; position: absolute; inset-inline-start: .5em; color: var(--quiet); }
+.compare .with li::before { content: '✓'; inset-inline-start: 0; color: var(--green); }
+.compare > p { grid-column: 1 / -1; }
+@media (max-width: 620px) { .compare { grid-template-columns: 1fr; } }
 .guide { width: 100%; }
 .ais { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .ai { display: grid; gap: 2px; padding: 12px 14px; border-color: var(--line); border-radius: 12px; background: var(--raised); text-align: start; transition: transform .1s; }
